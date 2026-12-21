@@ -67,7 +67,7 @@ class BadgeValidator extends AbstractValidator
         $oldGroup = is_array($previous) ? ($previous['add_to_group'] ?? null) : null;
 
         // Changing eligibility can otherwise turn an admin-configured action into a manual grant.
-        if ($group !== $oldGroup || ($eligibilityChanged && ($group !== null || $oldGroup !== null))) {
+        if ($group !== $oldGroup || ($eligibilityChanged && $group !== null)) {
             $actor->assertAdmin();
         }
     }

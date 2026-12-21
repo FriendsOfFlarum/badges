@@ -90,7 +90,9 @@ class InstallDefaultBadgesLocaleTest extends TestCase
         $this->assertSame(['tr'], array_keys($locales->getLocales()));
         $this->assertFalse($locales->hasLocale('en'));
         $this->assertSame('tr', $translator->getLocale());
-        $this->assertSame(['en'], $translator->getFallbackLocales());
+        // Core 2.1 also tries the forum default first (flarum/framework#5432).
+        $fallbacks = $translator->getFallbackLocales();
+        $this->assertSame('en', end($fallbacks));
 
         // Independent English expectations: every persisted name/description,
         // not expectations obtained by translating with the service under test.
